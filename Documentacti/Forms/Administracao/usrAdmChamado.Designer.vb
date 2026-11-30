@@ -102,6 +102,7 @@ Partial Class usrAdmChamado
         Me.dtpDataInicioFiltro = New Janus.Windows.CalendarCombo.CalendarCombo()
         Me.lblDataFiltro = New System.Windows.Forms.Label()
         Me.pagDados = New Janus.Windows.UI.Tab.UITabPage()
+        Me.splDados = New System.Windows.Forms.SplitContainer()
         Me.grpControl2 = New Janus.Windows.EditControls.UIGroupBox()
         Me.btnVoltar = New Janus.Windows.EditControls.UIButton()
         Me.btnSalvar = New Janus.Windows.EditControls.UIButton()
@@ -251,6 +252,10 @@ Partial Class usrAdmChamado
         CType(Me.grpFiltro, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.grpFiltro.SuspendLayout()
         Me.pagDados.SuspendLayout()
+        CType(Me.splDados, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.splDados.Panel1.SuspendLayout()
+        Me.splDados.Panel2.SuspendLayout()
+        Me.splDados.SuspendLayout()
         CType(Me.grpControl2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.grpControl2.SuspendLayout()
         CType(Me.tabDadosChamado, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -787,14 +792,39 @@ Partial Class usrAdmChamado
         'pagDados
         '
         Me.pagDados.Controls.Add(Me.grpControl2)
-        Me.pagDados.Controls.Add(Me.tabDadosChamado)
-        Me.pagDados.Controls.Add(Me.grpDados)
+        Me.pagDados.Controls.Add(Me.splDados)
         Me.pagDados.Key = "pagDados"
         Me.pagDados.Location = New System.Drawing.Point(1, 22)
         Me.pagDados.Name = "pagDados"
         Me.pagDados.Size = New System.Drawing.Size(1198, 542)
         Me.pagDados.TabStop = True
         Me.pagDados.Text = "Dados do Chamado"
+        '
+        'splDados
+        '
+        Me.splDados.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.splDados.BackColor = System.Drawing.Color.Transparent
+        Me.splDados.FixedPanel = System.Windows.Forms.FixedPanel.Panel1
+        Me.splDados.Location = New System.Drawing.Point(7, 6)
+        Me.splDados.Name = "splDados"
+        Me.splDados.Orientation = System.Windows.Forms.Orientation.Horizontal
+        '
+        'splDados.Panel1
+        '
+        Me.splDados.Panel1.Controls.Add(Me.grpDados)
+        Me.splDados.Panel1MinSize = 100
+        '
+        'splDados.Panel2
+        '
+        Me.splDados.Panel2.Controls.Add(Me.tabDadosChamado)
+        Me.splDados.Panel2MinSize = 120
+        Me.splDados.Size = New System.Drawing.Size(1182, 474)
+        Me.splDados.SplitterDistance = 275
+        Me.splDados.SplitterWidth = 6
+        Me.splDados.TabIndex = 0
+        Me.splDados.TabStop = False
         '
         'grpControl2
         '
@@ -944,11 +974,9 @@ Partial Class usrAdmChamado
         '
         'tabDadosChamado
         '
-        Me.tabDadosChamado.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.tabDadosChamado.BackColor = System.Drawing.Color.Transparent
-        Me.tabDadosChamado.Location = New System.Drawing.Point(7, 287)
+        Me.tabDadosChamado.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.tabDadosChamado.Location = New System.Drawing.Point(0, 0)
         Me.tabDadosChamado.Name = "tabDadosChamado"
         Me.tabDadosChamado.Office2007ColorScheme = Janus.Windows.UI.Office2007ColorScheme.Silver
         Me.tabDadosChamado.Size = New System.Drawing.Size(1182, 193)
@@ -1365,8 +1393,6 @@ Partial Class usrAdmChamado
         '
         'grpDados
         '
-        Me.grpDados.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.grpDados.BackColor = System.Drawing.Color.Transparent
         Me.grpDados.Controls.Add(Me.txtDescricaoCanal)
         Me.grpDados.Controls.Add(Me.lblDescricaoCanal)
@@ -1403,7 +1429,8 @@ Partial Class usrAdmChamado
         Me.grpDados.Controls.Add(Me.lblDataChamado)
         Me.grpDados.Controls.Add(Me.txtCodigo)
         Me.grpDados.Controls.Add(Me.lblCodigo)
-        Me.grpDados.Location = New System.Drawing.Point(7, 6)
+        Me.grpDados.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.grpDados.Location = New System.Drawing.Point(0, 0)
         Me.grpDados.Name = "grpDados"
         Me.grpDados.Office2007ColorScheme = Janus.Windows.UI.Office2007ColorScheme.Silver
         Me.grpDados.Size = New System.Drawing.Size(1182, 275)
@@ -1423,11 +1450,13 @@ Partial Class usrAdmChamado
         'txtDescricao
         '
         Me.txtDescricao.AcceptsReturn = True
-        Me.txtDescricao.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+        Me.txtDescricao.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtDescricao.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
         Me.txtDescricao.Location = New System.Drawing.Point(9, 189)
         Me.txtDescricao.MaxLength = 0
+        Me.txtDescricao.MinimumSize = New System.Drawing.Size(0, 40)
         Me.txtDescricao.Multiline = True
         Me.txtDescricao.Name = "txtDescricao"
         Me.txtDescricao.ScrollBars = System.Windows.Forms.ScrollBars.Vertical
@@ -2628,6 +2657,10 @@ Partial Class usrAdmChamado
         Me.grpFiltro.ResumeLayout(False)
         Me.grpFiltro.PerformLayout()
         Me.pagDados.ResumeLayout(False)
+        Me.splDados.Panel1.ResumeLayout(False)
+        Me.splDados.Panel2.ResumeLayout(False)
+        CType(Me.splDados, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.splDados.ResumeLayout(False)
         CType(Me.grpControl2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.grpControl2.ResumeLayout(False)
         CType(Me.tabDadosChamado, System.ComponentModel.ISupportInitialize).EndInit()
@@ -2683,6 +2716,7 @@ Partial Class usrAdmChamado
     Friend WithEvents tabMain As Janus.Windows.UI.Tab.UITab
     Friend WithEvents pagLista As Janus.Windows.UI.Tab.UITabPage
     Friend WithEvents pagDados As Janus.Windows.UI.Tab.UITabPage
+    Friend WithEvents splDados As System.Windows.Forms.SplitContainer
     Friend WithEvents pagApontamento As Janus.Windows.UI.Tab.UITabPage
     Friend WithEvents pagRelatorio As Janus.Windows.UI.Tab.UITabPage
     Friend WithEvents grpFiltro As Janus.Windows.EditControls.UIGroupBox
