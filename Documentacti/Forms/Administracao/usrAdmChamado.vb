@@ -1053,6 +1053,7 @@ Public Class usrAdmChamado
             If bCarregando = True Then Exit Sub
 
             Call LoadGridApontamentoHistorico()
+            Call LoadGridApontamentoAndamento()
 
         Catch ex As Exception
             Call TratarErro(ex)
@@ -1266,6 +1267,11 @@ Public Class usrAdmChamado
 
         'Erro de regra de negócio (SIGNAL nas procs) x erro de sistema
         If TypeOf ex Is MySqlException AndAlso CType(ex, MySqlException).Number = 1644 Then
+            Cursor.Current = Cursors.Default
+            frmMain.Informacao(ex.Message, gColorInformacaoErro)
+            MsgBox(ex.Message, MsgBoxStyle.Exclamation, gAplicacao)
+        ElseIf TypeOf ex Is System.IO.FileNotFoundException Then
+            'Anexo registrado no banco e inexistente no FTP
             Cursor.Current = Cursors.Default
             frmMain.Informacao(ex.Message, gColorInformacaoErro)
             MsgBox(ex.Message, MsgBoxStyle.Exclamation, gAplicacao)
@@ -3366,7 +3372,11 @@ Public Class usrAdmChamado
             'Mantém a linha selecionada após recarregar
             Dim sChave As String = ChaveApontamentoSelecionado()
 
-            oTabelaAndamento = oClsUsrAdmChamado.LoadGridApontamentoAndamento(grdApontamentoAndamento)
+            'Responsável do filtro (super_adm pode consultar outro usuário); sem seleção: usuário autenticado
+            Dim lUsuario As Long = goUsuario.lUsuario
+            If cboResponsavelApontamento.SelectedIndex <> -1 Then lUsuario = CLng(cboResponsavelApontamento.SelectedValue)
+
+            oTabelaAndamento = oClsUsrAdmChamado.LoadGridApontamentoAndamento(grdApontamentoAndamento, lUsuario)
 
             'Diferença entre o relógio do banco e o da estação
             If oTabelaAndamento.Rows.Count > 0 Then
@@ -3386,7 +3396,8 @@ Public Class usrAdmChamado
             btnEncerrarApontamento.Enabled = (oTabelaAndamento.Rows.Count > 0)
 
             'Ícone da barra de tarefas: laranja com apontamento em andamento, cinza sem
-            Call frmMain.AtualizarIconeApontamento(oTabelaAndamento.Rows.Count > 0)
+            '(somente quando a grid exibe os apontamentos do próprio usuário autenticado)
+            If lUsuario = goUsuario.lUsuario Then Call frmMain.AtualizarIconeApontamento(oTabelaAndamento.Rows.Count > 0)
 
             If tmrApontamento.Enabled = False And bCarregando = False Then tmrApontamento.Start()
 

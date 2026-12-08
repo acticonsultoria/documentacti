@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Guia de Comandos do Agente</title>
+<style>
+  /* versao para o WebBrowser (motor IE11): sem variaveis CSS, sem CSS grid e sem gap */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #f5f6f8; color: #1d2330;
+    font: 15px/1.55 "Segoe UI", Arial, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 40px; }
+  header { margin-bottom: 24px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .04em;
+         text-transform: uppercase; color: #2453c7; background: #e8eefc;
+         padding: 4px 10px; border-radius: 999px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 12px 0 8px; }
+  .lead { color: #5d6677; margin: 0; max-width: 640px; }
+  section { display: block; background: #ffffff; border: 1px solid #e3e6ec; border-radius: 14px;
+            padding: 22px 22px 18px; margin-top: 18px; }
+  h2 { font-size: 18px; margin: 0 0 4px; }
+  .sub { color: #5d6677; margin: 0 0 14px; font-size: 14px; }
+  /* fonte proporcional de proposito: em monoespacada o O e o 0 ficam iguais */
+  .cmd { background: #f0f2f6; color: #1d2330; padding: 3px 8px; border-radius: 6px;
+         font-size: 14.5px; white-space: nowrap; font-weight: 700; letter-spacing: .02em; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 10px 6px; border-top: 1px solid #e3e6ec; vertical-align: middle; }
+  tr:first-child td { border-top: 0; }
+  td:first-child { width: 42%; }
+  .pill { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-left: 6px; white-space: nowrap; }
+  .p-ok { color: #1f8a4c; background: #e5f5ec; }
+  .p-no { color: #b42335; background: #fbe7ea; }
+  .p-team { color: #2453c7; background: #e8eefc; }
+  .grid { width: 100%; margin-top: 6px; border-collapse: separate; border-spacing: 0; }
+  .grid > tbody > tr > td { width: 50%; border: 0; padding: 0; vertical-align: top; }
+  .grid > tbody > tr > td:first-child { padding-right: 7px; }
+  .grid > tbody > tr > td + td { padding-left: 7px; }
+  .box { border: 1px solid #e3e6ec; border-radius: 10px; padding: 14px; }
+  .box h3 { margin: 0 0 10px; font-size: 14px; color: #5d6677; text-transform: uppercase; letter-spacing: .04em; }
+  .keys { width: auto; }
+  .keys td { border: 0; padding: 4px 12px 4px 0; width: auto; }
+  .examples { margin-top: 14px; }
+  .ex { background: #e8eefc; border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
+  .ex span { margin-right: 10px; }
+  .ex .arrow { color: #5d6677; }
+  .card-mock { border-left: 4px solid #2453c7; background: #f0f2f6; border-radius: 8px;
+               padding: 10px 14px; margin-bottom: 14px; font-size: 14px; }
+  .card-mock b { display: block; }
+  .card-mock span { color: #5d6677; }
+  .warn { border-color: #b4540a; background: #fdf0e3; }
+  .warn h2 { color: #b4540a; }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  li { margin: 6px 0; }
+  footer { display: block; color: #5d6677; font-size: 13px; text-align: center; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="tag">Agente de Suporte · ACTI</span>
+    <h1>Como responder os cards do agente no Teams</h1>
+    <p class="lead">Responda no próprio grupo onde o card chegou, começando com <span class="cmd">#</span> e o número do card.
+      O agente confirma no grupo em até 1 minuto. Mensagens que não começam com <span class="cmd">#</span> são ignoradas pelo agente.</p>
+  </header>
+
+  <section>
+    <h2>Card “Chamado sugerido”</h2>
+    <p class="sub">Use o número que aparece no título do card.</p>
+    <div class="card-mock"><b>Chamado sugerido #45: Erro ao emitir NF-e de devolução</b><span>Cliente · Canal · Tipo · Prioridade</span></div>
+
+    <table>
+      <tr><td><span class="cmd">#45 9</span></td><td>Sugestão correta: <b>cria o chamado no sistema</b> (sem responsável, para o time assumir) <span class="pill p-ok">OK</span></td></tr>
+      <tr><td><span class="cmd">#45 0</span></td><td>Desconsiderar <span class="pill p-no">descarta</span></td></tr>
+      <tr><td><span class="cmd">#45 0 já resolvido</span></td><td>Desconsiderar explicando o motivo</td></tr>
+      <tr><td><span class="cmd">#45 1</span></td><td>Mandar para o <b>Time A</b> (o card é reenviado lá) <span class="pill p-team">time</span></td></tr>
+      <tr><td><span class="cmd">#45 2</span></td><td>Mandar para o <b>Time B</b> (o card é reenviado lá) <span class="pill p-team">time</span></td></tr>
+      <tr><td><span class="cmd">#45 nefab</span></td><td>Mandar para o <b>Time NEFAB</b> (o card é reenviado lá). Também vale <span class="cmd">#45 3</span> <span class="pill p-team">time</span></td></tr>
+      <tr><td><span class="cmd" style="white-space:normal">#45 R 40min cliente reprocessou a baixa</span></td><td>Resolvido, com o tempo gasto (opcional: <b>40min</b>, <b>1h</b>, <b>1h30</b>) e uma breve explicação da solução <span class="pill p-ok">resolvido</span></td></tr>
+      <tr><td><span class="cmd">#45 R 1h30</span></td><td>Só informar ou corrigir o tempo de um chamado já resolvido</td></tr>
+      <tr><td><span class="cmd" style="white-space:normal">#45 RS orientado a corrigir o CFOP</span></td><td>Resolvido <b>sem criar chamado</b>; a solução vale só para este cliente</td></tr>
+      <tr><td><span class="cmd" style="white-space:normal">#45 RG / #45 RSG &lt;explicação&gt;</span></td><td>Solução <b>geral</b>: aparece como “Caso parecido (geral)” para <b>todos os clientes</b> (RG cria chamado, RSG não)</td></tr>
+    </table>
+
+    <table class="grid"><tr>
+      <td><div class="box">
+        <h3>Corrigir o tipo</h3>
+        <table class="keys">
+            <tr><td><span class="cmd">E</span></td><td>Erro</td></tr>
+            <tr><td><span class="cmd">S</span></td><td>Suporte</td></tr>
+            <tr><td><span class="cmd">D</span></td><td>Desenvolvimento</td></tr>
+            <tr><td><span class="cmd">A</span></td><td>Análise</td></tr>
+            <tr><td><span class="cmd">T</span></td><td>Treinamento</td></tr>
+          </table>
+      </div></td>
+      <td><div class="box">
+        <h3>Corrigir a prioridade</h3>
+        <table class="keys">
+            <tr><td><span class="cmd">P1</span></td><td>Alta</td></tr>
+            <tr><td><span class="cmd">P2</span></td><td>Média</td></tr>
+            <tr><td><span class="cmd">P3</span></td><td>Baixa</td></tr>
+          </table>
+      </div></td>
+    </tr></table>
+
+    <div class="examples">
+      <div class="ex"><span class="cmd">#45 2 E P1</span><span class="arrow">→</span><span>Time B, erro, prioridade alta</span></div>
+      <div class="ex"><span class="cmd">#45 S P3</span><span class="arrow">→</span><span>Suporte, prioridade baixa</span></div>
+      <div class="ex"><span class="cmd">#45 E P1 9</span><span class="arrow">→</span><span>Corrige para erro, prioridade alta, e já cria o chamado</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Card “Origem não identificada”</h2>
+    <p class="sub">Aparece quando o agente não sabe de qual cliente é o e-mail ou chat. Repare na letra <b>O</b> antes do número.</p>
+    <div class="card-mock"><b>Origem não identificada #O12</b><span>Canal · Origem · Domínio do remetente</span></div>
+    <table>
+      <tr><td><span class="cmd">#O12 0</span></td><td>Ignorar sempre esse remetente/chat (também vale <span class="cmd">#O12 0 spam</span> ou <span class="cmd">#O12 spam</span>) <span class="pill p-no">ignora</span></td></tr>
+      <tr><td><span class="cmd">#O12 7</span></td><td>Vincular ao cliente de código 7 (as mensagens voltam para a triagem)</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Listar o que está em aberto</h2>
+    <p class="sub">A qualquer momento, em qualquer grupo do agente.</p>
+    <table>
+      <tr><td><span class="cmd">#pendentes</span></td><td>O agente responde no grupo com os chamados sugeridos ainda sem resposta (nem 9, nem 0, nem R) daquele grupo, incluindo os que foram encaminhados para ele com 1 ou 2. Na Triagem, inclui as origens não identificadas.</td></tr>
+      <tr><td><span class="cmd" style="white-space:normal">#novo legado (Erika): NF não aparece no contas a pagar</span></td><td>Card manual para um pedido que <b>não chegou pelos canais</b>: cliente (código ou nome), requisitante entre parênteses (opcional) e a descrição. O card chega em cerca de 1 minuto no grupo do time.</td></tr>
+      <tr><td><span class="cmd">#45 dividir 2</span></td><td>Card com vários pontos (ex.: e-mail com "3 erros"): o ponto 2 vira um <b>card novo</b>, com o mesmo cliente e requisitante. Se o #45 já tem chamado, o item sai do checklist dele.</td></tr>
+      <tr><td><span class="cmd">[GERMINEX] + áudios</span></td><td>No WhatsApp do suporte, só do celular do gestor: mande a tag com a empresa (ou <b>[ACTI]</b> para assunto geral) e, em até 15 minutos, os áudios. Cerca de 1 minuto após o último áudio, o resumo e a transcrição chegam no chat "ACTI - Agente Gestor". Não abre card; a transcrição é feita na própria VPS.</td></tr>
+      <tr><td><span class="cmd">#diag hiper massas</span></td><td>Diagnóstico: o que o agente recebeu de um grupo, chat ou remetente (pelo nome) nos últimos dias, a que empresa está vinculado e por que virou ou não card.</td></tr>
+      <tr><td><span class="cmd">#47 ?</span></td><td>Detalhes do card: cliente, requisitante, tipo, prioridade, situação, chamado e status no sistema, responsável e solução. Se ainda estiver sem resposta, o card volta com o formulário para responder ali. Também vale <span class="cmd">#47 ver</span> ou <span class="cmd">#47 detalhes</span>.</td></tr>
+      <tr><td><span class="cmd">#pendentes todos</span></td><td>Resumo de <b>todos os grupos</b> (Triagem, Time A, Time B, NEFAB) num card só, postado no grupo onde foi pedido. Cada chamado continua sendo respondido no grupo onde está.</td></tr>
+      <tr><td><span class="cmd">#04/11/2026</span></td><td>Chamados sugeridos <b>naquele dia</b> no grupo, com a situação de cada um: <b>sem resposta</b>, <b>descartado</b>, <b>resolvido sem chamado</b> ou <b>chamado nº</b> com o status no sistema (Backlog, Iniciada, Concluída...). Também vale <span class="cmd">#04/11</span>, <span class="cmd">#hoje</span>, <span class="cmd">#ontem</span>; acrescente <b>todos</b> para ver todos os grupos.</td></tr>
+    </table>
+  </section>
+
+  <section class="warn">
+    <h2>Atenção</h2>
+    <ul>
+      <li>O agente só lê comandos nos grupos <b>Triagem, Time A, Time B e NEFAB</b>. No chat "ACTI - Agente Gestor" (relatórios, pendências do dia e áudios) ele não lê comandos: responda cada card no grupo onde ele foi postado.</li>
+      <li>Confira o número antes de enviar: <span class="cmd">#45</span> é um chamado, <span class="cmd">#O45</span> é uma origem.</li>
+      <li>Leia a confirmação do agente no grupo para ter certeza de que ele entendeu o comando.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Dicas</h2>
+    <ul>
+      <li>Maiúsculas e acentos não importam.</li>
+      <li>Também vale escrever por extenso: <span class="cmd">#45 descartar</span>, <span class="cmd">#45 time b</span>,
+        <span class="cmd">#45 tipo erro</span>, <span class="cmd">#45 prioridade alta</span>,
+        <span class="cmd">#O12 ignorar</span>, <span class="cmd">#O12 empresa 7</span>.</li>
+      <li><b>Quando o chamado é criado:</b> no <span class="cmd">9</span> (fica em Backlog, sem responsável) ou no
+        <span class="cmd">R</span> (se ainda não existia, já nasce concluído com o tempo informado). O agente responde no grupo com o número do chamado.
+        Descartar (<span class="cmd">0</span>) nunca cria chamado.</li>
+      <li><b>Ao resolver, explique em uma frase o que foi feito</b> (<span class="cmd">#45 R ...</span>). Quando aparecer um problema parecido
+        no mesmo cliente, o card novo mostra “Caso parecido” com essa solução.</li>
+      <li><b>Toda correção ensina o agente:</b> os motivos de descarte e as mudanças de tipo e prioridade viram exemplo para as próximas triagens daquele cliente.</li>
+      <li>Um assunto que continua depois de já ter virado card não gera card novo: o agente acrescenta a novidade ao chamado já sugerido.
+        Se mesmo assim vier repetido, use <span class="cmd">#46 0 mesmo assunto do #45</span>.</li>
+    </ul>
+  </section>
+
+  <footer>Agente de Suporte INTERACTI · uso interno da equipe ACTI</footer>
+</div>
+</body>
+</html>

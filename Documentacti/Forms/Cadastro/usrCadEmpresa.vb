@@ -354,6 +354,11 @@ Public Class usrCadEmpresa
             Cursor.Current = Cursors.Default
             frmMain.Informacao(ex.Message, gColorInformacaoErro)
             MsgBox(ex.Message, MsgBoxStyle.Exclamation, gAplicacao)
+        ElseIf TypeOf ex Is System.IO.FileNotFoundException Then
+            'Anexo registrado no banco e inexistente no FTP
+            Cursor.Current = Cursors.Default
+            frmMain.Informacao(ex.Message, gColorInformacaoErro)
+            MsgBox(ex.Message, MsgBoxStyle.Exclamation, gAplicacao)
         Else
             Call TratamentoErro(ex, "Empresas")
         End If

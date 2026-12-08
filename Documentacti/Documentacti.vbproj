@@ -201,6 +201,12 @@
     <Compile Include="Forms\Administracao\usrAdmPatchNote.vb">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="Forms\Administracao\usrAdmGuiaAgente.Designer.vb">
+      <DependentUpon>usrAdmGuiaAgente.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Administracao\usrAdmGuiaAgente.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="Class\Forms\Administracao\clsUsrAdmPatchNote.vb" />
     <Compile Include="Forms\Administracao\usrAdmAgrupamento.Designer.vb">
       <DependentUpon>usrAdmAgrupamento.vb</DependentUpon>
@@ -312,6 +318,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Administracao\usrAdmMonitorFiscal.resx">
       <DependentUpon>usrAdmMonitorFiscal.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\guia-comandos-agente.html">
+      <LogicalName>Documentacti.guia-comandos-agente.html</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Administracao\usrAdmPatchNote.resx">
       <DependentUpon>usrAdmPatchNote.vb</DependentUpon>

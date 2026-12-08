@@ -48,6 +48,7 @@ Partial Class frmMain
         Me.mnuAgrupamentos = New System.Windows.Forms.ToolStripMenuItem()
         Me.mnuPatchNotes = New System.Windows.Forms.ToolStripMenuItem()
         Me.mnuMonitorFiscal = New System.Windows.Forms.ToolStripMenuItem()
+        Me.mnuGuiaAgente = New System.Windows.Forms.ToolStripMenuItem()
         Me.mnuCadastros = New System.Windows.Forms.ToolStripMenuItem()
         Me.mnuEmpresas = New System.Windows.Forms.ToolStripMenuItem()
         Me.mnuUsuarios = New System.Windows.Forms.ToolStripMenuItem()
@@ -216,7 +217,7 @@ Partial Class frmMain
         Me.mnuMain.BackColor = System.Drawing.Color.Transparent
         Me.mnuMain.Dock = System.Windows.Forms.DockStyle.None
         Me.mnuMain.GripMargin = New System.Windows.Forms.Padding(6, 2, 0, 6)
-        Me.mnuMain.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.mnuChamados, Me.mnuAgrupamentos, Me.mnuEventos, Me.mnuMonitorFiscal, Me.mnuCadastros, Me.mnuRelatorios, Me.mnuTrocarUsuario, Me.mnuAlterarSenha, Me.mnuConfiguracao, Me.mnuVerificarVersao, Me.mnuPatchNotes, Me.mnuSair})
+        Me.mnuMain.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.mnuChamados, Me.mnuAgrupamentos, Me.mnuEventos, Me.mnuMonitorFiscal, Me.mnuCadastros, Me.mnuRelatorios, Me.mnuTrocarUsuario, Me.mnuAlterarSenha, Me.mnuConfiguracao, Me.mnuVerificarVersao, Me.mnuPatchNotes, Me.mnuGuiaAgente, Me.mnuSair})
         Me.mnuMain.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Flow
         Me.mnuMain.Location = New System.Drawing.Point(7, 8)
         Me.mnuMain.Name = "mnuMain"
@@ -333,6 +334,13 @@ Partial Class frmMain
         Me.mnuPatchNotes.Tag = "usrAdmPatchNote"
         Me.mnuPatchNotes.Text = "Patch Notes"
         '
+        'mnuGuiaAgente
+        '
+        Me.mnuGuiaAgente.Name = "mnuGuiaAgente"
+        Me.mnuGuiaAgente.Size = New System.Drawing.Size(81, 20)
+        Me.mnuGuiaAgente.Tag = "usrAdmGuiaAgente"
+        Me.mnuGuiaAgente.Text = "Guia Agente"
+        '
         'mnuSair
         '
         Me.mnuSair.Name = "mnuSair"
@@ -379,6 +387,7 @@ Partial Class frmMain
     Friend WithEvents mnuAgrupamentos As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents mnuPatchNotes As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents mnuMonitorFiscal As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents mnuGuiaAgente As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents mnuCadastros As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents mnuEmpresas As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents mnuUsuarios As System.Windows.Forms.ToolStripMenuItem

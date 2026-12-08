@@ -54,6 +54,13 @@ Public Class clsFtp
                 oFtpStream.CopyTo(oArquivo)
             End Using
 
+        Catch exWeb As WebException
+            'Arquivo registrado no banco, mas inexistente no servidor: aviso ao usuário em vez de erro de sistema
+            If ArquivoNaoEncontrado(exWeb) Then
+                Throw New FileNotFoundException("O arquivo '" & Path.GetFileName(sRelativo) & "' não foi encontrado no servidor de anexos." & vbCrLf & _
+                                                "Ele pode ter sido removido ou não ter sido enviado corretamente. Anexe o arquivo novamente.", sRelativo)
+            End If
+            Throw exWeb
         Catch ex As Exception
             Throw ex
         End Try

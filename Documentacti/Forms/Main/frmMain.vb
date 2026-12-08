@@ -216,6 +216,18 @@ Public Class frmMain
 
     End Sub
 
+    Private Sub mnuGuiaAgente_Click(sender As Object, e As EventArgs) Handles mnuGuiaAgente.Click
+
+        Try
+
+            Call AbrirTela(New usrAdmGuiaAgente, "Guia Agente")
+
+        Catch ex As Exception
+            Call TratamentoErro(ex.Message, Me.Text)
+        End Try
+
+    End Sub
+
     Private Sub mnuEventos_Click(sender As Object, e As EventArgs) Handles mnuEventos.Click
 
         Try

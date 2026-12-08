@@ -2176,7 +2176,7 @@ Public Class clsUsrAdmChamado
 
     End Sub
 
-    Public Function LoadGridApontamentoAndamento(ByVal oGrid As GridEX) As DataTable
+    Public Function LoadGridApontamentoAndamento(ByVal oGrid As GridEX, ByVal lUsuario As Long) As DataTable
 
         'Variaveis Locais
         Dim oMySqlParameter(0) As MySqlParameter
@@ -2192,12 +2192,12 @@ Public Class clsUsrAdmChamado
             oMySqlParameter(i).MySqlDbType = MySqlDbType.Int32
             oMySqlParameter(i).Value = goUsuario.iEmpresa : i += 1 : ReDim Preserve oMySqlParameter(i)
 
-            'Seta Parametros - Código Usuário (somente os apontamentos do usuário autenticado)
+            'Seta Parametros - Código Usuário (responsável selecionado na tela; padrão: usuário autenticado)
             oMySqlParameter(i) = New MySqlParameter
             oMySqlParameter(i).ParameterName = "@p_codigo_usuario"
             oMySqlParameter(i).Direction = ParameterDirection.Input
             oMySqlParameter(i).MySqlDbType = MySqlDbType.Int64
-            oMySqlParameter(i).Value = goUsuario.lUsuario
+            oMySqlParameter(i).Value = lUsuario
 
             'Executa Query
             oDataSet = ExecuteDataset(goDatabase.sConnection, CommandType.StoredProcedure, "sp_select_administracao_chamado_apontamento_andamento", oMySqlParameter)
