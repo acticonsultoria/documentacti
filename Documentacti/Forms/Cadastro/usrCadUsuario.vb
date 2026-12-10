@@ -439,9 +439,9 @@ Public Class usrCadUsuario
                 Exit Function
             End If
 
-            'O login é único: a proc da web sobrescreveria o usuário que já tem este login
-            If oClsUsrCadUsuario.UsuarioExistente(txtUsuario.Text.Trim, IIf(lCodigoUsuario > 0, lCodigoUsuario, -1)) Then
-                frmMain.errInfo.SetError(lblUsuario, "Já existe um usuário com este login.")
+            'Login da ACTi é único entre os usuários da ACTi; login de cliente é único dentro da empresa dele
+            If oClsUsrCadUsuario.UsuarioExistente(txtUsuario.Text.Trim, CInt(cboEmpresa.SelectedValue), lCodigoUsuario) Then
+                frmMain.errInfo.SetError(lblUsuario, "Já existe um usuário com este login nesta empresa.")
                 txtUsuario.Focus()
                 Exit Function
             End If

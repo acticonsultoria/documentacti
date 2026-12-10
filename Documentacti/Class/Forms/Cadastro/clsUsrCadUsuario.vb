@@ -39,20 +39,46 @@ Public Class clsUsrCadUsuario
     End Sub
 
     Public Function UsuarioExistente(ByVal sUsuario As String, _
+                                     ByVal iEmpresa As Integer, _
                                      ByVal lCodigoIgnorar As Long) As Boolean
 
-        'O login é único: a proc da web (sp_integracao_cadastro_basico_usuario) sobrescreve quem tiver o mesmo login
+        'Usuário da ACTi: login único entre os usuários da ACTi (login do Documentacti)
+        'Usuário de cliente: login único só dentro da empresa dele (login do portal de chamados por endereço)
+        'Variaveis Locais
+        Dim oMySqlParameter(0) As MySqlParameter
+        Dim oDataSet As DataSet
+        Dim i As Integer = 0
+
         Try
 
-            For Each oRow As DataRow In SelectUsuarios(sUsuario, "", -1, -1).Tables(0).Rows
-                If String.Equals(oRow.Item("usuario").ToString.Trim, sUsuario.Trim, StringComparison.OrdinalIgnoreCase) _
-                   AndAlso CLng(oRow.Item("codigo")) <> lCodigoIgnorar Then
-                    Return True
-                End If
-            Next
+            'Seta Parametros - Código Usuário (ignorado na comparação; 0 = novo)
+            oMySqlParameter(i) = New MySqlParameter
+            oMySqlParameter(i).ParameterName = "@p_codigo_usuario"
+            oMySqlParameter(i).Direction = ParameterDirection.Input
+            oMySqlParameter(i).MySqlDbType = MySqlDbType.Int64
+            oMySqlParameter(i).Value = IIf(lCodigoIgnorar > 0, lCodigoIgnorar, 0) : i += 1 : ReDim Preserve oMySqlParameter(i)
 
-            Return False
+            'Seta Parametros - Usuário
+            oMySqlParameter(i) = New MySqlParameter
+            oMySqlParameter(i).ParameterName = "@p_usuario"
+            oMySqlParameter(i).Direction = ParameterDirection.Input
+            oMySqlParameter(i).MySqlDbType = MySqlDbType.VarChar
+            oMySqlParameter(i).Value = sUsuario.Trim : i += 1 : ReDim Preserve oMySqlParameter(i)
 
+            'Seta Parametros - Empresa
+            oMySqlParameter(i) = New MySqlParameter
+            oMySqlParameter(i).ParameterName = "@p_empresa"
+            oMySqlParameter(i).Direction = ParameterDirection.Input
+            oMySqlParameter(i).MySqlDbType = MySqlDbType.Int32
+            oMySqlParameter(i).Value = iEmpresa
+
+            'Executa Query
+            oDataSet = ExecuteDataset(goDatabase.sConnection, CommandType.StoredProcedure, "sp_validate_cadastro_usuario_login", oMySqlParameter)
+
+            Return (oDataSet.Tables(0).Rows.Count > 0 AndAlso CLng(oDataSet.Tables(0).Rows(0).Item("codigo_conflito")) > 0)
+
+        Catch MySqlEx As MySqlException
+            Throw MySqlEx
         Catch ex As Exception
             Throw ex
         End Try
